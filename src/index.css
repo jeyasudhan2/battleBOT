@@ -1,4 +1,14 @@
 @import "tailwindcss";
+:root{
+  scroll-behavior: smooth;
+}
+body{
+  scroll-behavior: smooth;
+}
+body::selection{
+  background: #000;
+  color: white;
+}
 
 .saira {
   font-family: "Saira", sans-serif;

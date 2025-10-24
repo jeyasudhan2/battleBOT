@@ -4,6 +4,9 @@ import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
 import "../index.css";
 import { useNavigate } from "react-router-dom";
+import World_wide_match from "./Datas/Worldwide";
+import React from 'react'
+import ReactPlayer from 'react-player'
 
 const BBHome = () => {
   // login form style
@@ -72,9 +75,6 @@ const BBHome = () => {
   // useNavigae
   const navigate = useNavigate();
 
-
-
-
   //live tour section img/ asset
   // const liveTourSection =[
   //   "src/assets/91hq5zuu4l._ri_.webp",
@@ -84,34 +84,33 @@ const BBHome = () => {
 
   // ]
 
-
   const tours = [
-  {
-    title: "LALIGA 2025-26",
-    date: "15 Aug - 24 May, 2026",
-    image: "src/assets/91hq5zuu4l._ri_.webp",
-  },
-  {
-    title: "F1 SINGAPORE AIRLINES...",
-    date: "03 Oct - 05 Oct, 2025",
-    image: "src/assets/hq720.jpg",
-  },
-  {
-    title: "Afghanistan and Bangladesh...",
-    date: "02 Oct - 14 Oct, 2025",
-    image: "src/assets/images (3).jpg",
-  },
-  {
-    title: "Carabao Cup 2025-2026",
-    date: "12 Aug - 12 Apr, 2026",
-    image:  "src/assets/danny_battlebots-scaled.webp"
-  },
-  {
-    title: "UEFA Women's Champions...",
-    date: "07 Oct - 30 May, 2026",
-    image:  "src/assets/danny_battlebots-scaled.webp"
-  },
-];
+    {
+      title: "LALIGA 2025-26",
+      date: "15 Aug - 24 May, 2026",
+      image: "src/assets/91hq5zuu4l._ri_.webp",
+    },
+    {
+      title: "F1 SINGAPORE AIRLINES...",
+      date: "03 Oct - 05 Oct, 2025",
+      image: "src/assets/hq720.jpg",
+    },
+    {
+      title: "Afghanistan and Bangladesh...",
+      date: "02 Oct - 14 Oct, 2025",
+      image: "src/assets/images (3).jpg",
+    },
+    {
+      title: "Carabao Cup 2025-2026",
+      date: "12 Aug - 12 Apr, 2026",
+      image: "src/assets/danny_battlebots-scaled.webp",
+    },
+    {
+      title: "UEFA Women's Champions...",
+      date: "07 Oct - 30 May, 2026",
+      image: "src/assets/danny_battlebots-scaled.webp",
+    },
+  ];
 
   // highlight video array of object
   const liveMatches = [
@@ -339,7 +338,7 @@ const BBHome = () => {
               <img
                 key={index}
                 src={img}
-                className="w-full flex-shrink-0  rounded-2xl object-center h-[500px]"
+                className="w-full flex-shrink-0  rounded-2xl object-fill h-[500px]"
                 alt={`Slide ${index}`}
               />
             ))}
@@ -410,7 +409,7 @@ const BBHome = () => {
                         </span>
                       )}
                       <div className="-skew-x-12 absolute bottom-2 left-0 text-sm px-3 py-1 font-mono bg-black text-white">
-                        {match.LiveTime }
+                        {match.LiveTime}
                       </div>
                     </div>
 
@@ -444,49 +443,77 @@ const BBHome = () => {
             </div>
           </div>
         </section>
- <section className= " saira bg-gray-200 mt-4 py-4  px-4 ">
-      <div className=" max-w-[89em] mx-auto flex" >
-        {/* Header */}
-        <div className=" w-[250px] ml-18  mb-5 flex flex-col justify-center items-center">
-          <div className="mb-5">
-            <p className="text-3xl italic text-gray-600 font-semibold uppercase">
-             POPULR
-            </p>
-            <h2 className="text-xl ml-7 italic font-bold text-gray-600">
-              LIVE STREAMING
-            </h2>
-            <h2 className="text-5xl  italic font-bold text-gray-600">
-                     TOUR
-            </h2>
-          </div>
-          <button className="mt-0 mr-8 bg-orange-500 hover:bg-orange-600 text-[13px] text-white font-semibold px-4 py-1 rounded">
-            SEE FULL SCHEDULE
-          </button>
-        </div>
-
-        {/* Card Section */}
-        <div className="flex gap-5 overflow-x-auto pb-4">
-          {tours.map((tour, index) => (
-            <div
-              key={index}
-              className="w-[250px]  bg-gray-200  overflow-hidden "
-            >
-              <img
-                src={tour.image}
-                alt={tour.title}
-                className="w-full  hover:scale-105  duration-150 h-70 object-centerr"
-              />
-              <div className="p-3">
-                <h3 className="text-sm font-semibold text-gray-800 truncate">
-                  {tour.title}
-                </h3>
-                <p className="text-xs text-gray-500">{tour.date}</p>
+        <section className=" saira bg-gray-200 mt-4 py-4  px-4 ">
+          <div className=" max-w-[89em] mx-auto flex">
+            {/* Header */}
+            <div className=" w-[250px] ml-18  mb-5 flex flex-col justify-center items-center">
+              <div className="mb-5">
+                <p className="text-3xl italic text-gray-600 font-semibold uppercase">
+                  POPULR
+                </p>
+                <h2 className="text-xl ml-7 italic font-bold text-gray-600">
+                  LIVE STREAMING
+                </h2>
+                <h2 className="text-5xl  italic font-bold text-gray-600">
+                  TOUR
+                </h2>
               </div>
+              <button
+                onClick={() => {
+                  navigate("matchlist");
+                }}
+                className="mt-0 mr-8 bg-orange-500 hover:bg-orange-600 text-[13px] text-white font-semibold px-4 py-1 rounded"
+              >
+                SEE FULL SCHEDULE
+              </button>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+
+            {/* Card Section */}
+            <div className="flex gap-5 overflow-x-auto pb-4">
+              {tours.map((tour, index) => (
+                <div
+                  key={index}
+                  className="w-[250px]  bg-gray-200  overflow-hidden "
+                >
+                  <img
+                    src={tour.image}
+                    alt={tour.title}
+                    className="w-full  hover:scale-105  duration-150 h-70 object-center"
+                  />
+                  <div className="p-3">
+                    <h3 className="text-sm font-semibold text-gray-800 truncate">
+                      {tour.title}
+                    </h3>
+                    <p className="text-xs text-gray-500">{tour.date}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="bg-gray-200 w-full min-h-[390px] mt-7 px-4 ">
+          <div className="  saira  mx-auto my-10 ">
+            <div className="text-[14px] lg:text-2xl  pl-6  flex items-start justify-start   ">
+              {" "}
+              <div className="w-1 h-7  bg-amber-700 mr-2 "></div>WORLD WIDE
+              MATCH
+            </div>
+            <div className="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-6 justify-items-center mt-2 ">
+              {World_wide_match.map((item) => (
+                <div
+                  className=" grid place-items-center w-full max-w-[290px] min-h-[166px]  "
+                  key={item.id}
+                >
+                  <div className=" relative transition   overflow-hidden">
+                    <ReactPlayer  className="   w-[290px] h-[166px]  rounded-[5px] object-center bg-contain transform transition duration-300 hover:scale-105 "src={item.video} />
+                  <span className="absolute text-amber-400  bottom-2 px-1.5 transform -skew-x-7 left-3.5 bg-black ">{item.TimeLine}</span>
+                  </div>
+                  <p className="mt-2 text-center text-sm font-medium">{item.Match_Title}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
 
       {openModel && (
